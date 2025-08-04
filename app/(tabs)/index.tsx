@@ -1,10 +1,11 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { HelloWave } from '@/components/HelloWave';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { FlashList } from '@shopify/flash-list';
 
 export default function HomeScreen() {
   return (
@@ -21,35 +22,34 @@ export default function HomeScreen() {
         <HelloWave />
       </ThemedView>
       <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
+        <FlashList
+          data={[
+            'Install the Expo Go app on your phone',
+            'Scan the QR code below with the Expo Go app',
+            'Start coding in your favorite editor',
+          ]}
+          renderItem={({ item }) => (
+            <View
+              style={{
+                paddingHorizontal: 8,
+                paddingVertical: 16,
+                backgroundColor: 'white',
+                borderRadius: 8,
+                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
+                width: 200,
+              }}
+              >
+                <ThemedText type="title">{item}</ThemedText>
+              </View>
+          )}
+          horizontal
+          keyExtractor={(item, index) => `step-${index}`}
+          contentContainerStyle={{ paddingHorizontal: 16, overflowY: 'visible' }}
+          style={{ overflowY: 'visible' }}
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+          ItemSeparatorComponent={() => <View style={{ width: 20 }} />}
+        />
       </ThemedView>
     </ParallaxScrollView>
   );
@@ -64,6 +64,8 @@ const styles = StyleSheet.create({
   stepContainer: {
     gap: 8,
     marginBottom: 8,
+    // backgroundColor: 'dimgrey',
+    paddingVertical: 16,
   },
   reactLogo: {
     height: 178,
